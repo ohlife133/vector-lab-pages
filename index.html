@@ -124,6 +124,16 @@ dialog{width:min(980px,94vw);max-height:92dvh;border:1px solid #e1e7eb;border-ra
  .sidebar .brand{flex:none}
  .side-logo{display:block;width:90px;height:auto;flex:none;margin:auto 12px 4px;padding-top:30px}
 }
+.publication{display:none}
+@media(min-width:1001px){
+ .publication{display:block;margin:auto 12px 0;padding-top:24px;color:#516b81;font:600 14px/1.35 Suisse,Arial,sans-serif;letter-spacing:-.25px}
+ .publication + .side-logo{margin-top:0;padding-top:20px}
+ .site-link{display:flex;align-items:center;gap:4px;white-space:nowrap;color:#0079ce}
+ .site-link a:hover{text-decoration:underline}
+ #copySite{display:grid;place-items:center;width:30px;height:30px;padding:0;border-radius:9px;color:inherit;background:transparent}
+ #copySite svg{width:17px;height:17px}
+ #copySite:hover,#copySite:focus-visible{background:#e6f4ff}
+}
 </style></head>
 <body>
 <aside class="sidebar">
@@ -133,6 +143,13 @@ dialog{width:min(980px,94vw);max-height:92dvh;border:1px solid #e1e7eb;border-ra
   <button class="nav" data-tab="references" aria-label="Эталоны" title="Эталоны"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Эталоны</span><small id="referenceCount">55</small></button>
   <button class="nav" data-tab="history" aria-label="История" title="История"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg><span>История</span></button>
  </nav>
+ <div class="publication">
+  <span id="publishStatus" role="status">Локальная версия</span>
+  <div class="site-link">
+   <a id="siteLink" href="https://ohlife133.github.io/vector-lab-pages/" target="_blank" rel="noopener">Открыть сайт ↗</a>
+   <button id="copySite" type="button" aria-label="Скопировать ссылку на сайт" title="Скопировать ссылку на сайт"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="3"/><path d="M5 16a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3"/></svg></button>
+  </div>
+ </div>
  <img class="side-logo" src="data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjE4MC42MjkiIGhlaWdodD0iNDMuMDQ4MyIgdmlld0JveD0iMCAwIDE4MC42MjkgNDMuMDQ4MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGcgaWQ9IkxvZ28vRnVsbCI+CjxnIGlkPSJWZWN0b3IiPgo8cGF0aCBkPSJNNzYuMDMzOCAxNy40MTg4Qzc1LjcwNDQgMTQuNzg2IDc0LjU2NTIgMTIuNzcxMSA3Mi42MTYxIDExLjM3NDFDNzAuNjk0NSA5Ljk1MDIzIDY4LjM0NzQgOS4yMzgzIDY1LjU3NDggOS4yMzgzQzYyLjM2MjkgOS4yMzgzIDU5LjcxMzkgMTAuMzgwMSA1Ny42Mjc1IDEyLjY2MzZDNTUuNTQxMiAxNC45NDcyIDU0LjQ5OCAxNy45MjkyIDU0LjQ5OCAyMS42MDk4QzU0LjQ5OCAyNS4yOTAzIDU1LjU0MTIgMjguMjcyNCA1Ny42Mjc1IDMwLjU1NkM1OS43MTM5IDMyLjgzOTUgNjIuMzYyOSAzMy45ODEzIDY1LjU3NDggMzMuOTgxM0M2OC4zNDc0IDMzLjk4MTMgNzAuNzIxOSAzMy4yMDIyIDcyLjY5ODUgMzEuNjQ0Qzc0LjcwMjQgMzAuMDU4OSA3NS44OTY2IDI3LjgxNTcgNzYuMjgwOSAyNC45MTQySDg2Ljc0Qzg2LjQ5MjkgMzAuMzE0MiA4NC4zNzkxIDM0LjY5MzIgODAuMzk4NiAzOC4wNTE0Qzc2LjQ0NTYgNDEuMzgyNyA3MS41MDQzIDQzLjA0ODMgNjUuNTc0OCA0My4wNDgzQzU5LjQ1MzEgNDMuMDQ4MyA1NC4zODgyIDQxLjA0NjkgNTAuMzgwMyAzNy4wNDM5QzQ2LjM5OTggMzMuMDE0MSA0NC40MDk2IDI3Ljg2OTQgNDQuNDA5NiAyMS42MDk4QzQ0LjQwOTYgMTUuMzUwMiA0Ni4zOTk4IDEwLjIxODkgNTAuMzgwMyA2LjIxNTk1QzU0LjM4ODIgMi4xODYxNCA1OS40NTMxIDAuMTcxMjQzIDY1LjU3NDggMC4xNzEyNDNDNzEuMjg0NyAwLjE3MTI0MyA3Ni4wODg3IDEuNzY5NzMgNzkuOTg2OSA0Ljk2NjcxQzgzLjkxMjQgOC4xMzY4MiA4Ni4xMzYgMTIuMjg3NSA4Ni42NTc2IDE3LjQxODhINzYuMDMzOFoiIGZpbGw9IiM0MkIyRkMiIHN0eWxlPSJmaWxsOiM0MkIyRkM7ZmlsbDpjb2xvcihkaXNwbGF5LXAzIDAuMjU4OCAwLjY5ODAgMC45ODgyKTtmaWxsLW9wYWNpdHk6MTsiLz4KPHBhdGggZD0iTTEyMC40NjEgNDIuMjQyNFYyNi4wODI5SDEwMi43NTRWNDIuMjQyNEg5Mi42MjQ2VjAuOTc3MjA0SDEwMi43NTRWMTYuOTc1NUgxMjAuNDYxVjAuOTc3MjA0SDEzMC41OVY0Mi4yNDI0SDEyMC40NjFaIiBmaWxsPSIjNDJCMkZDIiBzdHlsZT0iZmlsbDojNDJCMkZDO2ZpbGw6Y29sb3IoZGlzcGxheS1wMyAwLjI1ODggMC42OTgwIDAuOTg4Mik7ZmlsbC1vcGFjaXR5OjE7Ii8+CjxwYXRoIGQ9Ik0xNzIuNTYgMzcuMDQzOUMxNjguNDk3IDQxLjA0NjkgMTYzLjM2NCA0My4wNDgzIDE1Ny4xNiA0My4wNDgzQzE1MC45NTYgNDMuMDQ4MyAxNDUuODIyIDQxLjA0NjkgMTQxLjc2IDM3LjA0MzlDMTM3LjY5NyAzMy4wMTQxIDEzNS42NjUgMjcuODY5NCAxMzUuNjY1IDIxLjYwOThDMTM1LjY2NSAxNS4zNTAyIDEzNy42OTcgMTAuMjE4OSAxNDEuNzYgNi4yMTU5NUMxNDUuODIyIDIuMTg2MTQgMTUwLjk1NiAwLjE3MTI0MyAxNTcuMTYgMC4xNzEyNDNDMTYzLjM2NCAwLjE3MTI0MyAxNjguNDk3IDIuMTg2MTQgMTcyLjU2IDYuMjE1OTVDMTc2LjYyMyAxMC4yMTg5IDE3OC42NTUgMTUuMzUwMiAxNzguNjU1IDIxLjYwOThDMTc4LjY1NSAyNy44Njk0IDE3Ni42MjMgMzMuMDE0MSAxNzIuNTYgMzcuMDQzOVpNMTQ4Ljk2NiAzMC41NTZDMTUxLjEzNCAzMi44Mzk1IDE1My44NjYgMzMuOTgxMyAxNTcuMTYgMzMuOTgxM0MxNjAuNDU0IDMzLjk4MTMgMTYzLjE3MiAzMi44Mzk1IDE2NS4zMTMgMzAuNTU2QzE2Ny40NTQgMjguMjcyNCAxNjguNTI1IDI1LjI5MDMgMTY4LjUyNSAyMS42MDk4QzE2OC41MjUgMTcuOTI5MiAxNjcuNDU0IDE0Ljk0NzIgMTY1LjMxMyAxMi42NjM2QzE2My4xNzIgMTAuMzgwMSAxNjAuNDU0IDkuMjM4MyAxNTcuMTYgOS4yMzgzQzE1My44NjYgOS4yMzgzIDE1MS4xMzQgMTAuMzkzNSAxNDguOTY2IDEyLjcwMzlDMTQ2LjgyNCAxNC45ODc1IDE0NS43NTQgMTcuOTU2MSAxNDUuNzU0IDIxLjYwOThDMTQ1Ljc1NCAyNS4yNjM1IDE0Ni44MjQgMjguMjQ1NSAxNDguOTY2IDMwLjU1NloiIGZpbGw9IiM0MkIyRkMiIHN0eWxlPSJmaWxsOiM0MkIyRkM7ZmlsbDpjb2xvcihkaXNwbGF5LXAzIDAuMjU4OCAwLjY5ODAgMC45ODgyKTtmaWxsLW9wYWNpdHk6MTsiLz4KPHBhdGggZD0iTTM5LjM1NDYgMC45NzcyMDRWNDIuMjQyNEgyOS4wNDc1VjI4LjE1OThIMjMuNzEzN0wxMi4wMjUgNDIuMjQyNEgwTDEyLjI3NzMgMjcuNTg2N0M5LjMwNjA4IDI2LjcxMzQgNi44OTU0NyAyNS4xMDMxIDUuMDQ1NDcgMjIuNzU2QzMuMjUxNTIgMjAuNDA5IDIuMzU0NTUgMTcuNjc5OCAyLjM1NDU1IDE0LjU2ODVDMi4zNTQ1NSAxMi4wNTc3IDIuOTcxMjIgOS43NjUxNiA0LjIwNDU2IDcuNjkwOThDNS40OTM5NSA1LjYxNjgxIDcuMjMxODMgMy45NzkzIDkuNDE4MiAyLjc3ODQ2QzExLjYwNDYgMS41Nzc2MiAxNC4wMTUyIDAuOTc3MjA0IDE2LjY1IDAuOTc3MjA0SDM5LjM1NDZaTTI5LjA0NzUgMTkuNzI2N1Y5LjU3NDExSDE3Ljk5NTVDMTYuMjAxNiA5LjU3NDExIDE0Ljc3MiAxMC4wMzgxIDEzLjcwNjkgMTAuOTY2QzEyLjY5NzggMTEuODM5MyAxMi4xOTMyIDEzLjA2NzUgMTIuMTkzMiAxNC42NTA0QzEyLjE5MzIgMTYuMTc4NyAxMi42OTc4IDE3LjQwNjkgMTMuNzA2OSAxOC4zMzQ4QzE0Ljc3MiAxOS4yNjI3IDE2LjIwMTYgMTkuNzI2NyAxNy45OTU1IDE5LjcyNjdIMjkuMDQ3NVoiIGZpbGw9IiM0MkIyRkMiIHN0eWxlPSJmaWxsOiM0MkIyRkM7ZmlsbDpjb2xvcihkaXNwbGF5LXAzIDAuMjU4OCAwLjY5ODAgMC45ODgyKTtmaWxsLW9wYWNpdHk6MTsiLz4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="Ясно">
 </aside>
 <main>
@@ -593,5 +610,44 @@ stage.onkeydown=e=>{if(['+','=','-','0','ArrowLeft','ArrowRight','ArrowUp','Arro
 stage.addEventListener('dragenter',e=>{e.preventDefault();dropDepth++;$('dropOverlay').hidden=false;});stage.addEventListener('dragover',e=>e.preventDefault());stage.addEventListener('dragleave',()=>{dropDepth--;if(dropDepth<=0)$('dropOverlay').hidden=true;});stage.addEventListener('drop',e=>{e.preventDefault();dropDepth=0;$('dropOverlay').hidden=true;addVersion(e.dataTransfer.files[0]);});
 new ResizeObserver(()=>{if(tab==='workspace'&&autoFit)fitCanvas();}).observe(stage);
 (async()=>{try{state=normalizeWorkspaceState(await loadSaved());}catch{state=normalizeWorkspaceState();toast('Хранение в браузере недоступно.');}refreshProjects();ready=true;renderReferences();renderWorkspace();persist();})();
+
+$('copySite').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText($('siteLink').href);
+    toast('Ссылка скопирована');
+  }catch{
+    window.prompt('Скопируйте ссылку на сайт', $('siteLink').href);
+  }
+};
+
+async function checkPublication(){
+  const status=$('publishStatus');
+  const sent='Отправлено на GitHub';
+  const site=new URL($('siteLink').href);
+  if(location.origin===site.origin && location.pathname.startsWith(site.pathname)){
+    status.textContent=sent;
+    return;
+  }
+  if(!['localhost','127.0.0.1'].includes(location.hostname))return;
+  try{
+    const response=await fetch('index.html',{cache:'no-store'});
+    if(!response.ok)return;
+    const html=await response.blob();
+    // Git identifies a blob by hashing its header and raw bytes together.
+    const blob=new Blob(['blob '+html.size+'\0',html]);
+    const digest=await crypto.subtle.digest('SHA-1',await blob.arrayBuffer());
+    const sha=Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('');
+    for(let attempt=0;attempt<5;attempt++){
+      const remote=await fetch('https://api.github.com/repos/ohlife133/vector-lab-pages/contents/index.html?ref=main',{cache:'no-cache',referrerPolicy:'no-referrer'});
+      if(!remote.ok)return;
+      if((await remote.json()).sha===sha){
+        status.textContent=sent;
+        return;
+      }
+      if(attempt<4)await new Promise(resolve=>setTimeout(resolve,30000));
+    }
+  }catch{status.textContent='Локальная версия';}
+}
+checkPublication();
 </script>
 </body></html>
