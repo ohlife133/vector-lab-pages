@@ -490,12 +490,15 @@ function refreshProjects(){projects=finalizeWorkspaceProjects(buildWorkspaceProj
 function switchTab(name){tab=name;document.querySelectorAll('.tab').forEach(el=>el.hidden=el.id!==name+'Tab');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));closeMenu();if(name==='history')renderHistory();if(name==='references')renderReferences();if(name==='workspace')requestAnimationFrame(()=>{if(autoFit)fitCanvas();});}
 function closeMenu(){$('actionsMenu').hidden=true;$('moreActions').setAttribute('aria-expanded','false');}
 function chooseVersion(projectId,versionId){const p=projects.find(p=>p.id===projectId);if(!p)return;const v=p.versions.find(v=>v.id===versionId)||p.versions.at(-1);state.workspace.projectId=p.id;state.workspace.versionId=v?.id||null;if(v?.attemptId)state.currentId=v.attemptId;if(!v)state.workspace.view='source';pan={x:0,y:0};autoFit=true;renderWorkspace();switchTab('workspace');persist();}
-function renderRecent(){
- const list=$('recentList');
+function finishedNewestFirst(){
  const finished=projects.filter(p=>p.versions.length).reverse();
  // Bundled projects are appended in creation order. Local uploads carry dates.
  const timestamp=p=>Date.parse(p.versions[0].createdAt)||0;
- finished.sort((a,b)=>timestamp(b)-timestamp(a));
+ return finished.sort((a,b)=>timestamp(b)-timestamp(a));
+}
+function renderRecent(){
+ const list=$('recentList');
+ const finished=finishedNewestFirst();
  list.parentElement.hidden=!finished.length;
  const focused=list.contains(document.activeElement)?document.activeElement.dataset.project:null;
  list.innerHTML=finished.slice(0,5).map(p=>{
@@ -541,7 +544,7 @@ function fitCanvas(){const stage=$('stage');if(!stage.clientWidth||!contentSize.
 function setZoom(next,anchor){const old=scale;scale=Math.max(.04,Math.min(8,next));autoFit=false;if(anchor){const r=$('stage').getBoundingClientRect();const point={x:anchor.x-r.left-r.width/2,y:anchor.y-r.top-r.height/2};pan={x:point.x-(point.x-pan.x)*scale/old,y:point.y-(point.y-pan.y)*scale/old};}applyTransform();}
 function applyBlend(){const value=+$('blendRange').value;const content=$('canvasContent');content.style.setProperty('--mix',value+'%');content.style.setProperty('--opacity',value/100);$('blendValue').textContent=value+'%';}
 function renderHistory(){
- const finished=projects.filter(p=>p.versions.length);
+ const finished=finishedNewestFirst();
  $('historyList').innerHTML=finished.length?'<div class="finished-grid">'+finished.map(p=>{const v=displayedVersion(p,p.versions[0]);return `<button class="finished-card" data-project="${esc(p.id)}"><img loading="lazy" src="${esc(v.src)}" alt="${esc(p.title)}"><div class="finished-caption"><h2>${esc(p.title)}</h2>${v.accepted?'<span class="accepted">Принята</span>':''}</div></button>`;}).join('')+'</div>':'<p class="history-empty">Здесь появятся готовые иллюстрации</p>';
 }
 function referenceItems(){return [...DATA.references.map(r=>({...r,kind:'pairs'})),...DATA.styleReferences.map(r=>({...r,kind:'style'}))];}
