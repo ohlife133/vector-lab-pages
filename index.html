@@ -156,7 +156,7 @@ dialog{width:min(980px,94vw);max-height:92dvh;border:1px solid #e1e7eb;border-ra
  <nav aria-label="Разделы">
   <button class="nav active" data-tab="workspace" aria-label="Иллюстрация" title="Иллюстрация"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m4 15 5-5 5 5 3-3 3 3"/></svg><span>Иллюстрация</span></button>
   <button class="nav" data-tab="references" aria-label="Эталоны" title="Эталоны"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Эталоны</span><small id="referenceCount">55</small></button>
-  <button class="nav" data-tab="history" aria-label="История" title="История"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg><span>История</span></button>
+  <button class="nav" data-tab="history" aria-label="Коллекция" title="Коллекция"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg><span>Коллекция</span></button>
  </nav>
  <section class="recent" aria-label="Последние работы">
   <h2>Последние работы</h2>
@@ -190,7 +190,7 @@ dialog{width:min(980px,94vw);max-height:92dvh;border:1px solid #e1e7eb;border-ra
   <footer class="canvas-status"><div class="canvas-meta"><span id="imageSize">785 × 604</span><span id="fileType">SVG</span><button id="toggleInfo" class="text-button">О файле</button></div><div id="blendControl" class="blend-control" hidden><label id="blendLabel" for="blendRange">Положение шторки</label><input id="blendRange" type="range" min="0" max="100" value="50"><output id="blendValue">50%</output></div><div class="zoom-control"><button id="zoomOut" class="icon-button" aria-label="Уменьшить">−</button><button id="zoomReset" class="zoom-value" title="Масштаб 100%">100%</button><button id="zoomIn" class="icon-button" aria-label="Увеличить">+</button></div></footer>
  </section>
  <section id="referencesTab" class="tab collection" hidden><header class="section-header"><h1>Эталоны</h1><input id="referenceSearch" type="search" placeholder="Найти по названию" aria-label="Поиск эталонов"></header><div class="collection-toolbar"><div class="view-tabs" aria-label="Тип эталонов"><button class="selected" data-filter="all">Все <span>55</span></button><button data-filter="pairs">Пары <span>29</span></button><button data-filter="style">Стиль <span>26</span></button><button data-filter="palettes">Палитры <span>8</span></button></div><div class="background-tools"><span id="filteredCount" class="muted"></span><select id="backgroundFilter" aria-label="Фон эталона"><option value="">Все фоны</option></select></div></div><div id="referenceGrid" class="reference-grid"></div><p id="referenceEmpty" class="collection-empty" hidden>Ничего не найдено</p></section>
- <section id="historyTab" class="tab collection" hidden><header class="section-header"><h1>История</h1></header><div id="historyList" class="history-list"></div></section>
+ <section id="historyTab" class="tab collection" hidden><header class="section-header"><h1>Коллекция</h1></header><div id="historyList" class="history-list"></div></section>
 </main>
 <input id="sketchFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden><input id="versionFile" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
 <dialog id="referenceDialog"><div class="dialog-header"><div><span id="referenceKind" class="muted"></span><h2 id="referenceTitle"></h2></div><button id="closeReference" class="icon-button close-button" aria-label="Закрыть">×</button></div><div id="referenceContent"></div></dialog>
@@ -504,7 +504,7 @@ function renderRecent(){
  list.innerHTML=finished.slice(0,5).map(p=>{
   const v=displayedVersion(p,p.versions[0]);
   return `<button data-project="${esc(p.id)}" title="${esc(p.title)}" aria-current="${p.id===state.workspace.projectId}"><img src="${esc(v.src)}" alt="${esc(p.title)}"></button>`;
- }).join('')+(finished.length>5?'<button data-all>Все →</button>':'');
+ }).join('');
  if(focused)Array.from(list.children).find(b=>b.dataset.project===focused)?.focus({preventScroll:true});
 }
 function renderWorkspace(){
@@ -639,7 +639,7 @@ $('referenceGrid').onclick=e=>{
  }
 };
 $('closeReference').onclick=()=>$('referenceDialog').close();$('closeInfo').onclick=()=>$('infoDialog').close();
-$('recentList').onclick=$('historyList').onclick=e=>{if(e.target.closest('[data-all]'))return switchTab('history');const b=e.target.closest('[data-project]');if(b){state.workspace.view='result';chooseVersion(b.dataset.project,null);}};
+$('recentList').onclick=$('historyList').onclick=e=>{const b=e.target.closest('[data-project]');if(b){state.workspace.view='result';chooseVersion(b.dataset.project,null);}};
 document.addEventListener('click',e=>{if(!e.target.closest('.actions-menu'))closeMenu();});
 const stage=$('stage');stage.onpointerdown=e=>{if(e.button!==0||!$('emptyCanvas').hidden)return;drag={x:e.clientX,y:e.clientY,panX:pan.x,panY:pan.y};stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');};stage.onpointermove=e=>{if(!drag)return;autoFit=false;pan={x:drag.panX+e.clientX-drag.x,y:drag.panY+e.clientY-drag.y};applyTransform();};stage.onpointerup=stage.onpointercancel=()=>{drag=null;stage.classList.remove('dragging');};stage.ondblclick=fitCanvas;
 stage.addEventListener('wheel',e=>{if(!$('emptyCanvas').hidden)return;e.preventDefault();setZoom(scale*Math.exp(-e.deltaY*.0015),{x:e.clientX,y:e.clientY});},{passive:false});
