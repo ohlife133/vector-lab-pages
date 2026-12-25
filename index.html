@@ -134,6 +134,21 @@ dialog{width:min(980px,94vw);max-height:92dvh;border:1px solid #e1e7eb;border-ra
  #copySite svg{width:17px;height:17px}
  #copySite:hover,#copySite:focus-visible{background:#e6f4ff}
 }
+
+.recent{margin:26px 10px 0}
+.recent h2{margin:0 0 12px;color:#64788a;font:600 14px/1.3 Suisse,Arial,sans-serif;letter-spacing:-.25px}
+#recentList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#recentList button{padding:0;overflow:hidden;border-radius:8px;aspect-ratio:1.55;background:#eff5f9;color:#0079ce;font:600 13px Suisse,Arial,sans-serif}
+#recentList img{display:block;width:100%;height:100%;object-fit:cover}
+#recentList button:hover{outline:2px solid #9ed5ff}
+#recentList button[aria-current=true],#recentList button:focus-visible{outline:2px solid #0496f6;outline-offset:2px}
+@media(min-width:721px) and (max-width:1000px){
+ .recent{margin:24px 2px 0}
+ .recent h2{display:none}
+ #recentList{grid-template-columns:1fr}
+ #recentList button{aspect-ratio:1.25;font-size:11px}
+}
+@media(max-width:720px){.recent{display:none}}
 </style></head>
 <body>
 <aside class="sidebar">
@@ -143,6 +158,10 @@ dialog{width:min(980px,94vw);max-height:92dvh;border:1px solid #e1e7eb;border-ra
   <button class="nav" data-tab="references" aria-label="Эталоны" title="Эталоны"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span>Эталоны</span><small id="referenceCount">55</small></button>
   <button class="nav" data-tab="history" aria-label="История" title="История"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6M12 7v5l3 2"/></svg><span>История</span></button>
  </nav>
+ <section class="recent" aria-label="Последние работы">
+  <h2>Последние работы</h2>
+  <div id="recentList"></div>
+ </section>
  <div class="publication">
   <span id="publishStatus" role="status">Локальная версия</span>
   <div class="site-link">
@@ -471,7 +490,22 @@ function refreshProjects(){projects=finalizeWorkspaceProjects(buildWorkspaceProj
 function switchTab(name){tab=name;document.querySelectorAll('.tab').forEach(el=>el.hidden=el.id!==name+'Tab');document.querySelectorAll('.nav').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));closeMenu();if(name==='history')renderHistory();if(name==='references')renderReferences();if(name==='workspace')requestAnimationFrame(()=>{if(autoFit)fitCanvas();});}
 function closeMenu(){$('actionsMenu').hidden=true;$('moreActions').setAttribute('aria-expanded','false');}
 function chooseVersion(projectId,versionId){const p=projects.find(p=>p.id===projectId);if(!p)return;const v=p.versions.find(v=>v.id===versionId)||p.versions.at(-1);state.workspace.projectId=p.id;state.workspace.versionId=v?.id||null;if(v?.attemptId)state.currentId=v.attemptId;if(!v)state.workspace.view='source';pan={x:0,y:0};autoFit=true;renderWorkspace();switchTab('workspace');persist();}
+function renderRecent(){
+ const list=$('recentList');
+ const finished=projects.filter(p=>p.versions.length).reverse();
+ // Bundled projects are appended in creation order. Local uploads carry dates.
+ const timestamp=p=>Date.parse(p.versions[0].createdAt)||0;
+ finished.sort((a,b)=>timestamp(b)-timestamp(a));
+ list.parentElement.hidden=!finished.length;
+ const focused=list.contains(document.activeElement)?document.activeElement.dataset.project:null;
+ list.innerHTML=finished.slice(0,5).map(p=>{
+  const v=displayedVersion(p,p.versions[0]);
+  return `<button data-project="${esc(p.id)}" title="${esc(p.title)}" aria-current="${p.id===state.workspace.projectId}"><img src="${esc(v.src)}" alt="${esc(p.title)}"></button>`;
+ }).join('')+(finished.length>5?'<button data-all>Все →</button>':'');
+ if(focused)Array.from(list.children).find(b=>b.dataset.project===focused)?.focus({preventScroll:true});
+}
 function renderWorkspace(){
+ renderRecent();
  const p=project(),v=version();$('projectTitle').textContent=p?.title||'Иллюстрация';document.title=(p?.title?p.title+' — ':'')+'Vector Lab';
  $('approvalBadge').hidden=!v?.accepted;
  $('figmaLink').hidden=!v?.figmaUrl;if(v?.figmaUrl)$('figmaLink').href=v.figmaUrl;
@@ -602,7 +636,7 @@ $('referenceGrid').onclick=e=>{
  }
 };
 $('closeReference').onclick=()=>$('referenceDialog').close();$('closeInfo').onclick=()=>$('infoDialog').close();
-$('historyList').onclick=e=>{const b=e.target.closest('[data-project]');if(b){state.workspace.view='result';chooseVersion(b.dataset.project,null);}};
+$('recentList').onclick=$('historyList').onclick=e=>{if(e.target.closest('[data-all]'))return switchTab('history');const b=e.target.closest('[data-project]');if(b){state.workspace.view='result';chooseVersion(b.dataset.project,null);}};
 document.addEventListener('click',e=>{if(!e.target.closest('.actions-menu'))closeMenu();});
 const stage=$('stage');stage.onpointerdown=e=>{if(e.button!==0||!$('emptyCanvas').hidden)return;drag={x:e.clientX,y:e.clientY,panX:pan.x,panY:pan.y};stage.setPointerCapture(e.pointerId);stage.classList.add('dragging');};stage.onpointermove=e=>{if(!drag)return;autoFit=false;pan={x:drag.panX+e.clientX-drag.x,y:drag.panY+e.clientY-drag.y};applyTransform();};stage.onpointerup=stage.onpointercancel=()=>{drag=null;stage.classList.remove('dragging');};stage.ondblclick=fitCanvas;
 stage.addEventListener('wheel',e=>{if(!$('emptyCanvas').hidden)return;e.preventDefault();setZoom(scale*Math.exp(-e.deltaY*.0015),{x:e.clientX,y:e.clientY});},{passive:false});
